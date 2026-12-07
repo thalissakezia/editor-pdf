@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d1d22">
-<title>Editor de PDF</title>
+<title>Editor de PDF · troque o texto mantendo a mesma fonte</title>
+<meta name="description" content="Edite o texto de um PDF no celular ou no computador mantendo a mesma fonte, tamanho e cor. Grátis, offline e sem enviar o arquivo.">
+<meta property="og:image" content="https://thalissakezia.github.io/editor-pdf/capa.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
@@ -23,9 +25,32 @@ button,input,textarea{font:inherit;color:inherit}
 .barra{display:none;gap:8px;flex-wrap:wrap;padding:10px max(4vw,12px);border-bottom:1px solid var(--linha);background:var(--papel)}
 .barra.on{display:flex}
 .barra input{flex:1 1 140px;min-height:44px;padding:0 12px;border:1px solid var(--linha);border-radius:10px;background:var(--folha);color:#1d1d22;font-size:16px}
-.vazio{max-width:560px;margin:12vh auto;padding:0 20px;text-align:center}
-.vazio h2{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
-.vazio p{color:var(--suave);margin:0 0 24px}
+@font-face{font-family:"Crimson Text";src:url("fontes/crimsontext/CrimsonText-Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+.vazio{max-width:1080px;margin:0 auto;padding:clamp(28px,7vh,72px) max(4vw,16px) 48px}
+.capa{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
+.selo{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--lapis);margin:0 0 14px}
+.vazio h2{font-size:clamp(34px,5.6vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.vazio h2 em{font-family:"Crimson Text",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--lapis)}
+.lead{color:var(--suave);font-size:clamp(16px,1.6vw,19px);margin:0 0 26px;max-width:520px}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn.grande{min-height:52px;padding:0 28px;font-size:17px;border-radius:12px;box-shadow:0 8px 20px -8px rgba(229,72,43,.6)}
+.obs{font-size:14px;color:var(--suave)}
+.demo{margin:0;position:relative}
+.folha-demo{background:#fff;color:#1d1d22;border-radius:4px;padding:34px 30px 40px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 24px 48px -20px rgba(0,0,0,.25);transform:rotate(1.5deg);position:relative}
+.l{height:8px;border-radius:4px;background:#ece9e2;margin:12px 0}
+.l1{width:46%;height:12px;background:#d9d4c8}.l2{width:88%}.l3{width:94%}.l4{width:80%}.l5{width:60%}
+.trecho-demo{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;margin:18px 0}
+.riscado{text-decoration:line-through;text-decoration-color:var(--lapis);text-decoration-thickness:2px;color:#9a968c;margin-right:6px}
+.novo{outline:1.5px dashed var(--lapis);outline-offset:2px;border-radius:2px;background:rgba(229,72,43,.07)}
+.etiqueta-fonte{position:absolute;right:-10px;bottom:-14px;background:var(--tinta);color:var(--papel);font:600 12px ui-monospace,Menlo,monospace;padding:7px 11px;border-radius:8px;transform:rotate(-2deg)}
+.passos{list-style:none;padding:0;margin:clamp(40px,8vh,72px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
+.passos li{counter-increment:p;border-top:2px solid var(--tinta);padding-top:14px}
+.passos li::before{content:counter(p);font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:28px;color:var(--lapis);line-height:1;display:block;margin-bottom:6px}
+.passos b{display:block;font-size:17px}
+.passos span{color:var(--suave);font-size:15px}
+.aviso{margin:32px 0 0;font-size:13px;color:var(--suave);border-left:3px solid var(--linha);padding-left:12px;max-width:640px}
+.arrastando .folhas,.arrastando .vazio{outline:3px dashed var(--lapis);outline-offset:-12px}
+@media (max-width:760px){.capa{grid-template-columns:1fr}.demo{max-width:420px}.passos{grid-template-columns:1fr}}
 .folhas{display:grid;gap:18px;padding:18px max(3vw,8px) 120px;justify-items:center}
 .pagina{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.08)}
 .pagina canvas{display:block}
@@ -63,9 +88,31 @@ button,input,textarea{font:inherit;color:inherit}
 
 <main>
   <section class="vazio" id="vazio">
-    <h2>Toque no texto do PDF e escreva por cima, com a mesma fonte</h2>
-    <p>Abra um PDF, toque em qualquer trecho para editar e salve. O arquivo não sai do seu celular.</p>
-    <button class="btn forte" id="bAbrir2">Abrir PDF</button>
+    <div class="capa">
+      <div class="texto-capa">
+        <p class="selo">Grátis · sem cadastro · funciona offline</p>
+        <h2>Corrija o texto de um PDF <em>sem mudar a fonte.</em></h2>
+        <p class="lead">Abra o arquivo, toque no trecho e escreva por cima. O editor usa a mesma fonte, o mesmo tamanho e a mesma cor do original, e o PDF não sai do seu aparelho.</p>
+        <div class="cta">
+          <button class="btn forte grande" id="bAbrir2">Abrir PDF</button>
+          <span class="obs">ou arraste o arquivo para esta janela</span>
+        </div>
+      </div>
+      <figure class="demo" aria-hidden="true">
+        <div class="folha-demo">
+          <div class="l l1"></div><div class="l l2"></div>
+          <p class="trecho-demo">Declaro que <span class="riscado">Maria Souza</span><span class="novo">Maria Sousa</span> participou do curso de <b>Excel Avançado</b>, com carga de 40 horas.</p>
+          <div class="l l3"></div><div class="l l4"></div><div class="l l5"></div>
+          <div class="etiqueta-fonte">Crimson Text · 13 pt · #1d1d22</div>
+        </div>
+      </figure>
+    </div>
+    <ol class="passos">
+      <li><b>Abra o PDF</b><span>Do celular ou do computador. Nada é enviado para servidor.</span></li>
+      <li><b>Toque no trecho</b><span>Edite uma palavra ou use "Trocar texto" para mudar em todas as páginas.</span></li>
+      <li><b>Salve</b><span>Baixe o PDF novo com a fonte equivalente aplicada.</span></li>
+    </ol>
+    <p class="aviso">Use só em documentos seus ou que você tem autorização para alterar. Mudar documentos oficiais de terceiros pode ser crime.</p>
   </section>
   <div class="folhas" id="folhas"></div>
 </main>

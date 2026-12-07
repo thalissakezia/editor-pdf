@@ -508,6 +508,15 @@ $("arquivo").addEventListener("change", (e) => {
   if (f) abrir(f);
   e.target.value = "";
 });
+// Arrastar e soltar um PDF na janela
+window.addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("arrastando"); });
+window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("arrastando"); });
+window.addEventListener("drop", (e) => {
+  e.preventDefault();
+  document.body.classList.remove("arrastando");
+  const f = [...(e.dataTransfer?.files || [])].find((x) => x.type === "application/pdf" || /\.pdf$/i.test(x.name));
+  if (f) abrir(f); else dica("Solte um arquivo PDF.");
+});
 $("bTrocar").addEventListener("click", () => {
   $("barraTrocar").classList.toggle("on");
   if ($("barraTrocar").classList.contains("on")) $("tAntigo").focus();

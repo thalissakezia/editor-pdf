@@ -1,6 +1,10 @@
 # Editor de PDF com a mesma fonte
 
-Script em Python que troca textos dentro de um PDF mantendo a mesma fonte, o mesmo tamanho e a mesma cor do original.
+![Corrija o texto de um PDF sem mudar a fonte](capa.png)
+
+**[▶ Abrir o editor](https://thalissakezia.github.io/editor-pdf/)**: grátis, sem cadastro, funciona offline e pode ser instalado no celular.
+
+Aplicativo web e script em Python que troca textos dentro de um PDF mantendo a mesma fonte, o mesmo tamanho e a mesma cor do original.
 
 Inspirado no [PDFSmartEdit](https://github.com/BaseMax/PDFSmartEdit), com uma busca de fontes mais completa e fontes já incluídas no repositório.
 

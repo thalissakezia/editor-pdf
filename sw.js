@@ -1,9 +1,10 @@
 // Guarda o app e as fontes usadas para funcionar mesmo sem internet
-const CACHE = "editor-pdf-v1";
+const CACHE = "editor-pdf-v2";
 const BASICO = [
   "./", "index.html", "app.js", "manifest.webmanifest",
   "fontes/indice.json", "fontes_alias.json",
   "icones/icone-192.png", "icones/icone-512.png",
+  "fontes/crimsontext/CrimsonText-Italic.ttf",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
